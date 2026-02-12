@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7006SCN Big Data ML Execution Plan</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --bg: #0c0f1a;
+    --surface: #151a2e;
+    --surface-hover: #1c2333;
+    --accent: #22d3ee;
+    --accent-dim: #0891b2;
+    --success: #34d399;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --border: #334155;
+    --progress-bg: #1e293b;
+}
+body {
+    font-family: "DM Sans", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* Progress strip */
+.progress-strip {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+.progress-strip .label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+.progress-bar-wrap {
+    flex: 1;
+    min-width: 120px;
+    max-width: 320px;
+    height: 10px;
+    background: var(--progress-bg);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+.on-track-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+.on-track-badge.on-track {
+    background: rgba(52, 211, 153, 0.2);
+    color: var(--success);
+}
+.on-track-badge.behind {
+    background: rgba(251, 191, 36, 0.2);
+    color: #fbbf24;
+}
+.on-track-badge .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Layout */
+.layout {
+    display: flex;
+    min-height: calc(100vh - 52px);
+}
+.sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 16px;
+    position: sticky;
+    top: 52px;
+    height: calc(100vh - 52px);
+    overflow-y: auto;
+}
+.sidebar h2 {
+    font-size: 1rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+    padding-left: 4px;
+}
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    transition: background 0.2s, color 0.2s;
+}
+.sidebar a:hover {
+    background: var(--surface-hover);
+    color: var(--accent);
+}
+.sidebar a.active {
+    background: rgba(34, 211, 238, 0.12);
+    color: var(--accent);
+}
+.sidebar .section-progress {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: auto;
+}
+
+.main {
+    flex: 1;
+    padding: 32px 40px 60px;
+    max-width: 900px;
+}
+
+section {
+    margin-bottom: 48px;
+    scroll-margin-top: 80px;
+}
+section h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+section h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+}
+.card:hover {
+    border-color: var(--accent-dim);
+}
+.card-title {
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+/* Task list with checkboxes */
+.task-list {
+    list-style: none;
+    padding: 0;
+}
+.task-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    transition: opacity 0.2s;
+}
+.task-list li:last-child {
+    border-bottom: none;
+}
+.task-list li.done {
+    opacity: 0.85;
+}
+.task-list li.done .task-label {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+.task-list input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+.task-list .task-label {
+    flex: 1;
+    cursor: pointer;
+    user-select: none;
+}
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: var(--accent-dim);
+    color: var(--bg);
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+}
+.diagram {
+    background: var(--progress-bg);
+    border: 1px solid var(--border);
+    padding: 20px 24px;
+    border-radius: 10px;
+    font-family: "JetBrains Mono", "Fira Code", monospace;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    overflow-x: auto;
+    line-height: 1.8;
+}
+.footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+}
+
+/* Overview cards */
+.overview-grid {
+    display: grid;
+    gap: 16px;
+}
+.overview-grid .card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-top: 4px;
+}
+.overview-scope {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+}
+.overview-scope strong { color: var(--accent); }
+.day-hint {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: normal;
+    margin-left: 8px;
+}
+</style>
+</head>
+<body>
+
+<div class="progress-strip">
+    <span class="label">Overall progress</span>
+    <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar" style="width: 0%"></div>
+    </div>
+    <span class="progress-text" id="progressText">0 / 0 tasks</span>
+    <span class="on-track-badge" id="onTrackBadge">
+        <span class="dot"></span>
+        <span id="onTrackLabel">Loading…</span>
+    </span>
+</div>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h2>Project Plan</h2>
+        <nav class="sidebar-nav">
+            <a href="#overview" class="nav-link">Overview</a>
+            <a href="#brief" class="nav-link">Assignment Brief <span class="section-progress" id="navBriefProgress">0/8</span></a>
+            <a href="#architecture" class="nav-link">Architecture</a>
+            <a href="#weekplan" class="nav-link">2-Week Plan <span class="section-progress" id="navWeekProgress">0/14</span></a>
+            <a href="#ml" class="nav-link">ML Strategy <span class="section-progress" id="navMlProgress">0/6</span></a>
+            <a href="#scaling" class="nav-link">Scalability <span class="section-progress" id="navScaleProgress">0/5</span></a>
+            <a href="#tableau" class="nav-link">Tableau <span class="section-progress" id="navTableauProgress">0/6</span></a>
+            <a href="#report" class="nav-link">Report <span class="section-progress" id="navReportProgress">0/9</span></a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <section id="overview">
+            <h1>Big Data ML Project Execution</h1>
+            <p class="overview-scope">Everything in this plan is done within <strong>2 weeks</strong> (14 days). Use the day-by-day schedule below and the checklists to stay on track.</p>
+            <div class="overview-grid">
+                <div class="card">
+                    <span class="badge">Dataset</span>
+                    <p>US Airline On-Time Performance Dataset (≥1GB)</p>
+                </div>
+                <div class="card">
+                    <span class="badge">Objective</span>
+                    <p>Predict arrival delays using distributed ML models and evaluate scalability.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="brief">
+            <h2>Assignment Brief (7006SCN – Dr K. Stamou)</h2>
+            <div class="card">
+                <div class="card-title">Key dates &amp; submission</div>
+                <ul class="task-list">
+                    <li><input type="checkbox" id="b1" data-group="brief"><label class="task-label" for="b1">Report due: Thursday 03/03/2026, 6pm UK (24h grace for technical issues)</label></li>
+                    <li><input type="checkbox" id="b2" data-group="brief"><label class="task-label" for="b2">Word count: 1500 ±10% (state at end; max read 2200 if over)</label></li>
+                    <li><input type="checkbox" id="b3" data-group="brief"><label class="task-label" for="b3">Submit: Single Word (preferred) or PDF via Aula before 18:00</label></li>
+                    <li><input type="checkbox" id="b4" data-group="brief"><label class="task-label" for="b4">Deliverables: Report (up to 6 A4 pages) + Repository zip link + Tableau Public link in report</label></li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-title">Requirements (from brief)</div>
+                <ul class="task-list">
+                    <li><input type="checkbox" id="b5" data-group="brief"><label class="task-label" for="b5">Dataset: ≥1GB, &gt;10 columns/features; NOT Kaggle; NOT lab example datasets</label></li>
+                    <li><input type="checkbox" id="b6" data-group="brief"><label class="task-label" for="b6">Apply minimum FOUR classification/regression/clustering techniques</label></li>
+                    <li><input type="checkbox" id="b7" data-group="brief"><label class="task-label" for="b7">At least 3 MLlib algorithms + sklearn baseline comparison</label></li>
+                    <li><input type="checkbox" id="b8" data-group="brief"><label class="task-label" for="b8">AI use: Amber – declare and annotate; add AI Use Declaration section</label></li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-title">Marking criteria</div>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 8px;">Data Engineering &amp; Preprocessing 20% · Scalable (Clustering/ML) Implementation 30% · Model Evaluation &amp; Selection 20% · Visualization &amp; Insight 20% · Academic Integrity &amp; Documentation 10%</p>
+            </div>
+        </section>
+
+        <section id="architecture">
+            <h2>System Architecture</h2>
+            <div class="diagram">
+Raw CSV (Multi-GB)
+        ↓
+SparkSession Ingestion
+        ↓
+Data Cleaning & Validation
+        ↓
+Partitioned Parquet Storage
+        ↓
+Feature Engineering
+        ↓
+MLlib Training (LR, RF, GBT)
+        ↓
+CrossValidator + Tuning
+        ↓
+Model Serialization
+        ↓
+Scalability Testing
+        ↓
+Metrics Export → Tableau
+            </div>
+        </section>
+
+        <section id="weekplan">
+            <h2>2-Week Tactical Plan <span class="day-hint">(master schedule – everything fits in these 14 days)</span></h2>
+
+            <div class="card">
+                <div class="card-title">Week 1 – Engineering</div>
+                <ul class="task-list">
+                    <li><input type="checkbox" id="w1d1" data-group="week1"><label class="task-label" for="w1d1">Day 1: Download + inspect dataset</label></li>
+                    <li><input type="checkbox" id="w1d2" data-group="week1"><label class="task-label" for="w1d2">Day 2: Spark ingestion + schema design</label></li>
+                    <li><input type="checkbox" id="w1d3" data-group="week1"><label class="task-label" for="w1d3">Day 3: Convert to Parquet + partition</label></li>
+                    <li><input type="checkbox" id="w1d4" data-group="week1"><label class="task-label" for="w1d4">Day 4: Data validation + EDA</label></li>
+                    <li><input type="checkbox" id="w1d5" data-group="week1"><label class="task-label" for="w1d5">Day 5: Feature engineering</label></li>
+                    <li><input type="checkbox" id="w1d6" data-group="week1"><label class="task-label" for="w1d6">Day 6: Baseline ML model</label></li>
+                    <li><input type="checkbox" id="w1d7" data-group="week1"><label class="task-label" for="w1d7">Day 7: CrossValidator + tuning</label></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-title">Week 2 – Optimization & Reporting</div>
+                <ul class="task-list">
+                    <li><input type="checkbox" id="w2d8" data-group="week2"><label class="task-label" for="w2d8">Day 8: Implement 4+ MLlib algorithms (brief: min 4 techniques)</label></li>
+                    <li><input type="checkbox" id="w2d9" data-group="week2"><label class="task-label" for="w2d9">Day 9: sklearn baseline comparison</label></li>
+                    <li><input type="checkbox" id="w2d10" data-group="week2"><label class="task-label" for="w2d10">Day 10: Strong scaling experiments</label></li>
+                    <li><input type="checkbox" id="w2d11" data-group="week2"><label class="task-label" for="w2d11">Day 11: Weak scaling experiments</label></li>
+                    <li><input type="checkbox" id="w2d12" data-group="week2"><label class="task-label" for="w2d12">Day 12: Export metrics for Tableau</label></li>
+                    <li><input type="checkbox" id="w2d13" data-group="week2"><label class="task-label" for="w2d13">Day 13: Build 4 dashboards</label></li>
+                    <li><input type="checkbox" id="w2d14" data-group="week2"><label class="task-label" for="w2d14">Day 14: Write 6-page report</label></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="ml">
+            <h2>Machine Learning Models <span class="day-hint">(Week 2, Days 8–9)</span></h2>
+            <div class="card">
+                <ul class="task-list">
+                    <li><input type="checkbox" id="ml1" data-group="ml"><label class="task-label" for="ml1">Logistic Regression</label></li>
+                    <li><input type="checkbox" id="ml2" data-group="ml"><label class="task-label" for="ml2">Random Forest</label></li>
+                    <li><input type="checkbox" id="ml3" data-group="ml"><label class="task-label" for="ml3">Gradient Boosted Trees</label></li>
+                    <li><input type="checkbox" id="ml4" data-group="ml"><label class="task-label" for="ml4">Optional: K-Means clustering</label></li>
+                    <li><input type="checkbox" id="ml5" data-group="ml"><label class="task-label" for="ml5">Cross-validation with hyperparameter grid</label></li>
+                    <li><input type="checkbox" id="ml6" data-group="ml"><label class="task-label" for="ml6">Bootstrap stability testing</label></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="scaling">
+            <h2>Scalability Analysis <span class="day-hint">(Week 2, Days 10–11)</span></h2>
+            <div class="card">
+                <div class="card-title">Strong Scaling</div>
+                <ul class="task-list">
+                    <li><input type="checkbox" id="scale1" data-group="scale"><label class="task-label" for="scale1">Fixed dataset</label></li>
+                    <li><input type="checkbox" id="scale2" data-group="scale"><label class="task-label" for="scale2">2 → 4 → 6 cores</label></li>
+                    <li><input type="checkbox" id="scale3" data-group="scale"><label class="task-label" for="scale3">Measure runtime reduction</label></li>
+                </ul>
+                <div class="card-title" style="margin-top: 16px;">Weak Scaling</div>
+                <ul class="task-list">
+                    <li><input type="checkbox" id="scale4" data-group="scale"><label class="task-label" for="scale4">Increase dataset size</label></li>
+                    <li><input type="checkbox" id="scale5" data-group="scale"><label class="task-label" for="scale5">Increase cores proportionally + analyze bottlenecks</label></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="tableau">
+            <h2>Tableau Dashboards <span class="day-hint">(Week 2, Days 12–13)</span></h2>
+            <div class="card">
+                <ul class="task-list">
+                    <li><input type="checkbox" id="tb1" data-group="tableau"><label class="task-label" for="tb1">Dashboard 1: Data Quality</label></li>
+                    <li><input type="checkbox" id="tb2" data-group="tableau"><label class="task-label" for="tb2">Dashboard 2: Model Performance</label></li>
+                    <li><input type="checkbox" id="tb3" data-group="tableau"><label class="task-label" for="tb3">Dashboard 3: Business Insights</label></li>
+                    <li><input type="checkbox" id="tb4" data-group="tableau"><label class="task-label" for="tb4">Dashboard 4: Scalability & Cost</label></li>
+                    <li><input type="checkbox" id="tb5" data-group="tableau"><label class="task-label" for="tb5">Use LOD Expressions</label></li>
+                    <li><input type="checkbox" id="tb6" data-group="tableau"><label class="task-label" for="tb6">Interactive Filters</label></li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="report">
+            <h2>Report Structure (6 Pages) <span class="day-hint">(Week 2, Day 14)</span></h2>
+            <div class="card">
+                <ul class="task-list">
+                    <li><input type="checkbox" id="r1" data-group="report"><label class="task-label" for="r1">Abstract</label></li>
+                    <li><input type="checkbox" id="r2" data-group="report"><label class="task-label" for="r2">Introduction + Research Questions</label></li>
+                    <li><input type="checkbox" id="r3" data-group="report"><label class="task-label" for="r3">Dataset Overview</label></li>
+                    <li><input type="checkbox" id="r4" data-group="report"><label class="task-label" for="r4">Methodology</label></li>
+                    <li><input type="checkbox" id="r5" data-group="report"><label class="task-label" for="r5">Results</label></li>
+                    <li><input type="checkbox" id="r6" data-group="report"><label class="task-label" for="r6">Scalability Analysis</label></li>
+                    <li><input type="checkbox" id="r7" data-group="report"><label class="task-label" for="r7">Discussion</label></li>
+                    <li><input type="checkbox" id="r8" data-group="report"><label class="task-label" for="r8">Conclusion</label></li>
+                    <li><input type="checkbox" id="r9" data-group="report"><label class="task-label" for="r9">AI Use Declaration</label></li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="footer">
+            7006SCN | 2-Week Execution – All deliverables in 14 days
+        </div>
+    </main>
+</div>
+
+<script>
+(function () {
+    const STORAGE_KEY = 'ml-plan-progress';
+    const TOTAL_TASKS = 48;
+
+    const DAY_TASK_IDS = [
+        'w1d1','w1d2','w1d3','w1d4','w1d5','w1d6','w1d7',
+        'w2d8','w2d9','w2d10','w2d11','w2d12','w2d13','w2d14'
+    ];
+
+    const GROUPS = {
+        brief: ['b1','b2','b3','b4','b5','b6','b7','b8'],
+        week1: ['w1d1','w1d2','w1d3','w1d4','w1d5','w1d6','w1d7'],
+        week2: ['w2d8','w2d9','w2d10','w2d11','w2d12','w2d13','w2d14'],
+        ml: ['ml1','ml2','ml3','ml4','ml5','ml6'],
+        scale: ['scale1','scale2','scale3','scale4','scale5'],
+        tableau: ['tb1','tb2','tb3','tb4','tb5','tb6'],
+        report: ['r1','r2','r3','r4','r5','r6','r7','r8','r9']
+    };
+
+    const NAV_GROUP_IDS = {
+        navBriefProgress: ['brief'],
+        navWeekProgress: ['week1','week2'],
+        navMlProgress: ['ml'],
+        navScaleProgress: ['scale'],
+        navTableauProgress: ['tableau'],
+        navReportProgress: ['report']
+    };
+
+    function loadState() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : {};
+        } catch (_) {
+            return {};
+        }
+    }
+
+    function saveState(state) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+    }
+
+    function getState() {
+        const state = loadState();
+        const checkboxes = document.querySelectorAll('input[type="checkbox"][data-group]');
+        checkboxes.forEach(function (cb) {
+            if (cb.id && state[cb.id] !== undefined) {
+                cb.checked = !!state[cb.id];
+            }
+        });
+        updateUI();
+    }
+
+    function countDone(ids) {
+        return ids.filter(function (id) {
+            const el = document.getElementById(id);
+            return el && el.checked;
+        }).length;
+    }
+
+    function updateUI() {
+        const state = {};
+        document.querySelectorAll('input[type="checkbox"][data-group]').forEach(function (cb) {
+            if (cb.id) state[cb.id] = cb.checked;
+            const li = cb.closest('li');
+            if (li) li.classList.toggle('done', cb.checked);
+        });
+        saveState(state);
+
+        let done = 0;
+        Object.keys(GROUPS).forEach(function (g) {
+            done += countDone(GROUPS[g]);
+        });
+
+        const pct = TOTAL_TASKS ? Math.round((done / TOTAL_TASKS) * 100) : 0;
+        const bar = document.getElementById('progressBar');
+        const text = document.getElementById('progressText');
+        if (bar) bar.style.width = pct + '%';
+        if (text) text.textContent = done + ' / ' + TOTAL_TASKS + ' tasks';
+
+        Object.keys(NAV_GROUP_IDS).forEach(function (navId) {
+            const navEl = document.getElementById(navId);
+            if (!navEl) return;
+            let total = 0, completed = 0;
+            NAV_GROUP_IDS[navId].forEach(function (g) {
+                total += GROUPS[g].length;
+                completed += countDone(GROUPS[g]);
+            });
+            navEl.textContent = completed + '/' + total;
+        });
+
+        var expectedDay = 1;
+        var today = new Date();
+        today.setHours(0, 0, 0, 0);
+        var thisMonday = new Date(today);
+        thisMonday.setDate(today.getDate() + (today.getDay() === 0 ? -6 : 1 - today.getDay()));
+        thisMonday.setHours(0, 0, 0, 0);
+        var planStart = new Date(thisMonday);
+        planStart.setDate(thisMonday.getDate() - 7);
+        var dayIndex = Math.floor((today - planStart) / 86400000) + 1;
+        if (dayIndex >= 1 && dayIndex <= 14) expectedDay = dayIndex;
+
+        var completedDays = 0;
+        for (var i = 0; i < DAY_TASK_IDS.length; i++) {
+            var el = document.getElementById(DAY_TASK_IDS[i]);
+            if (el && el.checked) completedDays = i + 1;
+        }
+
+        var badge = document.getElementById('onTrackBadge');
+        var label = document.getElementById('onTrackLabel');
+        if (badge && label) {
+            if (completedDays >= expectedDay) {
+                badge.className = 'on-track-badge on-track';
+                label.textContent = 'On track';
+            } else {
+                badge.className = 'on-track-badge behind';
+                label.textContent = 'Catch up – Day ' + expectedDay;
+            }
+        }
+    }
+
+    document.querySelectorAll('input[type="checkbox"][data-group]').forEach(function (cb) {
+        cb.addEventListener('change', updateUI);
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+        a.addEventListener('click', function () {
+            var id = this.getAttribute('href').slice(1);
+            if (!id) return;
+            document.querySelectorAll('.sidebar .nav-link').forEach(function (n) {
+                n.classList.remove('active');
+                if (n.getAttribute('href') === '#' + id) n.classList.add('active');
+            });
+        });
+    });
+
+    getState();
+})();
+</script>
+</body>
+</html>

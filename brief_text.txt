@@ -1,0 +1,1104 @@
+Student 
+Assignment Brief
+ 
+This document is intended for Coventry University Group students for their own use in completing their assessed work for this module. It 
+must
+ not be passed to third parties or posted on any website.
+ If you require this document in an alternative format, please contact your Module Leader. 
+Contents:
+Assignment Information
+Assignment Task
+Marking and Feedback
+Assessed Module Learning Outcomes
+Assignment Support and Academic Integrity
+Assessment Marking Criteria
+The work you submit for this assignment must be your own independent work, or in the case of a group assignment your own groups’ work. More information is available in the ‘
+Assignment Task
+’ section of this assignment brief.
+Assignment Information
+Module Name
+: 
+Machine Learning and Big Data
+Module Code: 
+7006SCN
+Assignment Title: 
+Written
+Assignment Due: 
+Thursday
+, 
+03
+/
+0
+3
+/202
+6
+,
+ at 6pm UK time
+For assessments that are submitted through Turnitin, the University allows a 24-hour grace period for receipt of submission. Therefore, submissions will only be accepted up until the 
+16
+/1
+1
+/2025 by 18.00hrs. This should NOT be viewed as extra time to complete the assessment but is provided to allow for any unforeseen technical issues that may occur around the submission deadline, especially when Turnitin is handling large numbers of submissions. 
+Please note that this assessment is not eligible for an extension. 
+If you do not pass this assessment, you may have an opportunity to resit it. If you do need to resit, you will be asked to use the feedback provided to revise your original submission, so that it meets the pass requirements for the module. You must clearly indicate the changes you have made in the new submission. Please check your SOLAR results and the submission links on your Aula module page to see when the resit is
+ 
+due.
+Assignment Credit: 
+30 
+credits
+Word Count (or equivalent): 
+150
+0 words +/- 10%
+You should state your word count at the end of written work. If you exceed the word limit by more than 10% (i.e. if you exceed 2200 words), then your work will only be read up to the allocated limit.
+Assignment Type: 
+Applied Core Assessment
+Percentage Grade 
+(Applied Core Assessment
+)
+. You will be provided with an overall grade between 0% and 100%. You have one opportunity to pass the assignment at or above 40%.
+ 
+Assignment Task
+A
+pply foundational concepts of 
+B
+ig Data within various 
+ML (Machine Learning)
+ algorithms
+ 
+to solve the 
+real-world
+ problem
+In this assignment, you will have to select an application related to a real-world problem of your choice and apply various machine learning algorithms and methods to solve the selected problem. This problem could be a classification, regression, or clustering problem
+.
+During this module, you learn about 
+implementing
+ 
+Machine 
+Learning 
+(ML)
+ 
+processes
+ on a big data from the big data foundations, data pre-processing
+, analysing data related to a specific 
+application. We explore a number of classification
+/regression
+ algorithms, 
+ 
+such as Logistic Regression
+, 
+K-nearest Neighbour
+,
+ Support Vector Machines
+, 
+and Decision Trees
+,
+ 
+and Deep Learning 
+a
+pproaches
+ using Pyspark
+. 
+W
+e cover
+ 
+s
+calability and 
+d
+istributed
+ 
+for efficient 
+parallel computing analysis 
+and 
+Tableau 
+v
+isualization
+ for 
+large scale (big data) 
+v
+isualization 
+a
+nalysis
+. 
+In this assignment, you 
+should
+ select an application related to a classification
+ or
+ 
+regression or 
+clustering and
+ explore how best to apply machine learning algorithms
+ with focus 
+the whole cycle o
+f
+ Big Data
+ 
+analysis
+, learned during this module,
+ to 
+critically examine and 
+solve it.
+Feel free to select from the provided datasets or choose an alternative dataset
+ by yourself
+. Your task is to apply a minimum of 
+F
+OUR
+ classification
+ or
+ regression
+ or clustering techniques to analyse the chosen 
+Big 
+dataset.
+ 
+Your chosen Big Dataset 
+should
+ satisfy the below requirements
+:
+Big Data Requirements
+The size of the d
+ataset 
+should be 
+greater than (&gt;=1
+GB
+)
+Datasets of greater than 10 ( &gt; 10) 
+columns/
+features 
+and target(s).
+ 
+Your 
+Big 
+dataset
+ could come from the below 
+repositories
+:
+General use Repositories
+UCI Machine Learning Repository
+ - Classic academic source 
+archive.ics.uci.edu/ml
+ 
+600+ datasets, well-documented 
+Google Dataset Search
+ - Search engine for datasets
+ 
+datasetsearch.research.google.com
+ 
+Natural Language Processing
+ 
+Hugging Face Datasets
+ - 40,000+ NLP datasets 
+huggingface.co/datasets
+ 
+Common Crawl
+ - Petabyte-scale web crawl data 
+BookCorpus
+ - 11,038 unpublished books 
+Tabular/Structured Data
+ 
+Awesome Public Datasets
+ (GitHub) - Curated list by topic 
+Data.gov
+ - US government open data (200,000+ datasets) 
+World Bank Open Data
+ - Global development data 
+EU Open Data Portal
+ 
+Specialized Platforms
+ 
+AWS Open Data Registry
+ - Petabyte-scale datasets 
+registry.opendata.aws
+ 
+ 
+Microsoft Research Open Data
+ - Academic datasets
+BUT NOT
+ from Kaggle (
+https://www.kaggle.com/
+).
+Notice: The example datasets used in the labs are NOT allowed. 
+We also encourage you to use unstructured dataset (e.g. 
+text, image or 
+signal data).
+You can combine and choose from the 
+above-mentioned
+ (lectured in classes)
+ algorithms or you can use or come up with a new classification or clustering 
+algorithms.
+Welcome to 
+discuss
+ 
+the 
+progress on your work 
+with your module team
+ 
+to get formative feedback and improve the final 
+submission.
+ 
+Also 
+a
+pply the Technical Requirements:
+Pyspark Data Engineering
+Data Ingestion 
+and
+ Storage Design
+Efficient use of SparkSession configuration
+Partitioning strategy aligned with query patterns
+Choice of storage format (
+e.g. 
+Parquet) with justification
+Data validation at ingestion
+Distributed Data Processing Pipeline
+Broadcast join implementation where appropriate
+Memory management (persist()/unpersist() strategy)
+Error handling and data lineage
+Performance Optimization
+DataFrame vs RDD usage justification
+Caching strategy documentation
+Spark UI screenshots for optimization evidence
+Shuffle management and partition tuning
+Scalability and Distributed ML
+PySpark MLlib Implementation
+Implement at least 3 MLlib algorithms
+Compare with scikit-learn (single node) baseline
+Custom transformer implementation for domain-specific features
+Model serialization using MLlib/Pickle
+Distributed Training &amp; Hyperparameter Tuning
+Use of CrossValidator with proper parallelism
+Hyperparameter grid design with computational constraints
+Model checkpointing during training
+Resource allocation justification (executors, cores, memory)
+Scalability Analysis
+Strong Scaling: Fixed problem size, increasing resources
+Weak Scaling: Problem size grows with resources
+Bottleneck identification (I/O, network, computation)
+Cost-performance tradeoff analysis
+Tableau Visualization
+Big Data Visualization Strategy
+Dashboard 1: Data quality and pipeline monitoring
+Dashboard 2: Model performance and feature importance
+Dashboard 3: Business insights and recommendations
+Dashboard 4: Scalability and cost analysis
+Visualization Best Practices
+Use of Tableau extracts for performance
+Level of Detail (LOD) expressions for complex aggregations
+Parameter controls for interactive exploration
+Mobile-responsive design considerations
+Data Storytelling
+Narrative flow across dashboards
+Annotations for key insights
+Action filters and dashboard actions
+Export functionality for stakeholders
+M
+odel Evaluation
+Distributed Evaluation Metrics
+Train/validation/test split with temporal considerations
+Cross-validation with stratification for imbalanced data
+Statistical significance testing (bootstrap confidence intervals)
+Business metric alignment (e.g., expected profit, customer lifetime value)
+This assessment is in 
+Amber category for the use of AI
+, meaning that you can use AI for assistance.
+Guidelines for Using AI in assessment 
+You are allowed to use AI tools (such as ChatGPT, Copilot, Grammarly, etc.) to support your work, but you must follow these rules:
+Be transparent.
+Clearly mention where and how you used AI in your assignment.
+This applies to text, code, images, or data.
+ 
+Annotate AI use in your work.
+ 
+Example for essays/reports:
+“Section 2.2: I used ChatGPT to check grammar and rephrase sentences.”
+“Literature review draft was generated with AI help, then edited and referenced manually.”
+Example for code:
+Add a comment:
+# Function structure suggested by GitHub Copilot, modified by me
+ 
+Do not present AI output as your own thinking.
+You must adapt, edit, and understand anything AI suggests.
+If you cannot explain it, don’t include it.
+ 
+Always check AI content
+Verify accuracy, especially for references, facts, or citations. AI may generate incorrect or fake material.
+ 
+Balance your own work and AI help
+AI should support your learning, not replace it.
+Most of your assignment must still show your understanding and skills.
+ 
+Include a short AI-use statement.
+ 
+At the end of your submission, add a section:
+ “AI Use Declaration: I used ChatGPT to generate code comments in Section 4, and Grammarly for grammar checking in Section 5.”
+You should include a summary of where and how you used AI tools at the end of your work before your reference list. This could include the adaptation of the following table:  
+ Tool  
+How used in this assignment  
+e.g. ChatGPT-3.5  
+Key word search on topics related to learning outcomes  
+e.g. Microsoft Copilot  
+Summarising documents as part of background research  
+MUST
+ remember, use of AI will impact your score even when referenced and mentioned. Not mentioning use of AI may be a case of ACO.
+Submission Instructions:
+S
+ubm
+i
+s
+s
+io
+n
+ 
+a
+rr
+a
+n
+ge
+m
+en
+t online via AULA:
+Submit before 18
+:
+00, 
+late work will receive a mark of zero.
+File types
+ and method of recording: Submit a Single Word file 
+(preferred) or a pdf file
+.
+Mark and Feedback date: 
+17
+/
+0
+3
+/202
+6
+Mark and Feedback method: given on each script.  
+Your final submission will be scientific output of 
+one
+ fold:
+A 
+REPORT 
+ of up to 
+6 A4 pages
+ based on the experience and results gained during the project work. 
+A
+ “
+P
+ROJECT REPOSITORY
+” 
+zip 
+file 
+wit
+h its location to be
+ accessible and
+ add
+ed
+ 
+on your 
+Report. 
+ 
+A “
+TABLEAU PUBLIC WORKBOOK
+” link to  
+be accessible and added on your Report.  
+P
+EPOR
+T
+ STRUCTURE
+Abstract 
+(
+project overview; 
+b
+rief problem statement
+, 
+ Dataset description (size, type) 
+, 
+ Methods applied (key algorithms)
+, 
+ Main results (metrics) 
+, 
+ Key conclusions
+)
+Introduction
+ (where you introduce the problem
+ and the problem significance
+ along 
+with 
+Previous approaches to similar problems
+, 
+; 
+research questions and project objectives, 
+signif
+icant of 
+working with big data
+)
+Dataset Overview 
+D
+ataset description 
+&amp; Exploration
+ 
+Methods
+ (where you shortly describe 
+the Source, size, format 
+of the dataset, any 
+Licensing and ethical considerations
+, 
+ Initial statistics
+)
+Exploratory Data Analysis (EDA)
+ 
+(
+Statistical summaries,  Visualizations (key insights), Missing data analysis, Class distribution (if classification))
+Big Data Challenges
+ (Storage and memory considerations
+, 
+ Computational constraints
+, 
+ Sampling strategy (if used)
+)
+Methodology 
+Preprocessing Pipeline
+ 
+(including 
+ Handling missing values, Feature engineering,  Scaling/normalization, Dimensionality reduction (if needed) 
+)
+Data Splitting Strategy
+ (
+including Train/validation/test splits, Cross-validation approach,   Temporal considerations (if time series) 
+)
+Model Selection &amp; Justification
+ (
+including  Algorithms chosen and why, 
+Hyperparameter tuning strategy
+, 
+ Implementation tools (TensorFlow, PyTorch, etc.)
+)
+ 
+Performance Metrics
+ 
+(
+including   Metrics selected and justification, Baseline model establishment
+)
+Computational Considerations
+ (
+including    Hardware specifications,  Distributed computing approaches (if used),  Optimization techniques
+)
+ 
+Results
+ 
+Experimental Setup
+ (
+Clear description of all experiments
+)
+Model Performance Comparison
+ (
+including 
+  Tables of results (metrics),  Statistical significance tests
+)
+Visualizations
+ 
+(
+including 
+ Learning curves,  Confusion matrices
+,    ROC curves, precision-recall curves,  Feature importance plots
+)
+ 
+Big Data Insights
+ (
+including   Scalability analysis, Time/memory trade-offs
+)
+ 
+Discussion
+ (including Interpretation of results
+, 
+Comparison with literature
+, 
+ Limitations of the study 
+Challenges with big dataset
+, 
+ Unexpected findings
+)
+Conclusions
+ 
+&amp; Future work 
+(including 
+Summary of key findings, 
+ Answers to research questions
+, 
+ Practical implications
+, 
+ Future improvements
+, 
+ Recommendations for similar projects
+)
+References
+ 
+(including 
+APA
+/IEEE
+  format,  dataset citations
+)
+Appendices
+ (Optional) (including
+ Code snippets (key parts only),  Additional visualizations, Full hyperparameter configurations,  Extended results tables
+)
+ 
+PROJECT REPOSITORY 
+project/
+├
+──
+ notebooks/
+│   
+├
+──
+ 1_data_ingestion.ipynb
+│   
+├
+──
+ 2_feature_engineering.ipynb
+│   
+├
+──
+ 3_model_training.ipynb
+│   └── 4_evaluation.ipynb
+├
+──
+ tableau/
+│   
+├
+──
+ dashboard1.twbx
+│   
+├
+──
+ dashboard2.twbx
+│   └── README_tableau.md
+├
+──
+ scripts/
+│   
+├
+──
+ setup_environment.sh
+│   
+├
+──
+ run_pipeline.py
+│   └── performance_profiler.py
+├
+──
+ config/
+│   
+├
+──
+ spark_config.yaml
+│   └── tableau_config.json
+├
+──
+ data/
+│   
+├
+──
+ schemas/
+│   └── samples/
+├
+──
+ tests/
+│   └── test_pipeline.py
+├
+──
+ .gitignore
+├
+──
+ environment.yml
+├
+──
+ Dockerfile
+├
+──
+ README.md
+These are 
+generic section titles
+, which you may adapt appropriately to the application/problem that is being investigated. You may include sections describing modifications of algorithms or developments that are novel and specific to your work. 
+TABLEAU WORKBOOK
+Interactive dashboard with at least 4 distinct views
+Clear labeling and tooltips
+Professional design and layout
+More information of how to write a paper is available at the following link: “
+Crafting Papers on Machine Learning
+”, by Pat Langley
+ 
+(which can be found here if the previous link does not work 
+http://www.machinelearning.ru/wiki/images/0/07/Langley00crafting.pdf
+ ).
+Please note, the following guidelines are good practice and should lead to better result, but you have the freedom to pick whatever is suitable for your style:
+You have to select a real-world classification/
+regression or 
+clustering problem and one or more appropriate dataset(s) 
+as suggested above. You may also use the following links, which have numerous problems and datasets
+, but your dataset should comply with the Big Dataset Requirements stated above.
+: 
+U.S. government’s open data portal -Data.gov (
+https://www.data.gov/
+)
+World Bank Open Data (
+https://data.worldbank.org/
+)
+large-scale datasets hosted on AWS- AWS Open Data Registry (
+https://registry.opendata.aws/
+) 
+Google Cloud Public Datasets (
+https://cloud.google.com/public-datasets
+)
+Marking and Feedback
+How will my assignment be marked?
+Your assignment will be marked by the 
+module team.
+How will I receive my grades and feedback?
+Provisional 
+marks
+ will be released
+ once internally moderated.
+  
+Feedback will be provided by the 
+module team
+ 
+alongside grades release
+.
+  Students will be able to access their feedback via Aula.  Your 
+provisional marks and feedback should be available within 2 weeks (1
+0 working days)
+.
+Feedback comments can be accessed by clicking on your submission in Turnitin and selecting the comments icon. The completed marks rubric can be accessed through the rubric icon
+.
+What will I be marked against?
+Details of the marking criteria
+ 
+for this task can be found at the 
+bottom of this assignment brief
+. 
+Assessed 
+Module Learning Outcomes
+The Learning Outcomes for this module align to the 
+marking criteria
+ which 
+is provided above
+. Ensure you understand the marking criteria to ensure successful achievement of the assessment task. The following module learning outcomes
+ (
+highlighted in bold)
+ are assessed in this task:
+On successful completion of this module a student should be able to:
+Perform appropriate
+ 
+preparation 
+of a dataset and evaluate the performance of different learning algorithms on this dataset with focus on statistical concepts.
+Critically evaluate 
+the key concepts and models of machine learning, such as supervised learning (classification 
+or
+ regression), learning unsupervised (clustering)
+ and
+ dimension reduction techniques.
+ 
+Critically  analyse 
+the challenges of Big Data and apply appropriate machine learning techniques for processing large-scale datasets. 
+Critically evaluate 
+the ethical and social implications of using machine learning in real-world applications
+ for big data
+. 
+Create and implement 
+machine learning algorithms using suitable tools, libraries, and platforms. 
+Assignment Support and Academic Integrity
+If you have any questions about this assignment please see the 
+Student Guidance on Coursework
+ for more information. 
+Spelling, Punctuation, and Grammar:
+You are expected to use effective, accurate, and appropriate language within this assessment task. 
+Academic Integrity:
+The work you submit must be your own, or in the case of groupwork, that of your group. All sources of information need to be acknowledged and attributed; therefore, you must provide references for all sources of information and acknowledge any tools used in the production of your work, including Artificial Intelligence (AI). We use detection software and make routine checks for evidence of academic misconduct.
+Definitions of academic misconduct, including plagiarism, self-plagiarism, and collusion can be found 
+on the Student Portal
+. All cases of suspected academic misconduct are referred for investigation, the outcomes of which can have profound consequences to your studies. For more information on academic integrity please visit the 
+Academic and Research Integrity
+ section of the Student Portal.
+Support for Students with Disabilities or Additional Needs:
+If you have a disability, long-term health condition, specific learning difference, mental health diagnosis or symptoms and have discussed your support needs with health and wellbeing you may be able to access support that will help with your studies.
+If you feel you may benefit from additional support, but have not disclosed a disability to the University, or have disclosed but are yet to discuss your support needs it is important to let us know so we can provide the right support for your circumstances. Visit 
+the Student Portal
+ to find out more.
+Unable to Submit on Time?
+The University wants you to do your best. However, we know that sometimes events happen which mean that you cannot submit your assessment by the deadline or sit a scheduled exam. If you think this might be the case, guidance on understanding what counts as an extenuating circumstance, and how to apply is 
+available on the Student Portal.
+Administration of Assessment
+Module Leader Name: 
+Dr 
+Katerina Stamou
+Module Leader Email:
+ 
+ac2028@coventry.ac.uk
+ 
+Assignment Category: 
+Written
+Attempt Type: 
+Standard 
+Component Code: 
+C
+W
+Assessment Marking Criteria:
+0-
+2
+9%
+Fail
+30-39%
+Fail
+40-49%
+Pass
+50-59%
+Pass
+60-69%
+Merit
+70-79%
+Distinction
+80-
+89
+%
+Distinction
+90-100%
+Distinction
+Outcomes not met. Minimal
+Outcomes not met
+Pass
+Good
+Very Good
+Excellent
+Outstanding
+Exceptional
+Data Engineering &amp; Preprocessing 
+(20%)
+Data Cleaning
+, 
+Feature Engineering
+, 
+Data Quality, 
+Code Quality
+No
+ cleaning
+, Irrelevant features
+, Poor data quality throughout
+, 
+Majorly
+ 
+un
+structured code
+Minimal
+ no cleaning
+, Irrelevant features
+, Weak data quality throughout
+, Poorly structured code
+ 
+Poorly structured code
+Inadequate or no cleaning
+, Minimal features
+, 
+Pass Poor data quality throughou
+t,
+ Weakly
+ structured code
+Limited cleaning, major issues remain, 
+Limited feature creation
+, Some quality issues evident
+, Code works but messy
+Basic cleaning implemented
+, 
+Standard features implemented, 
+Basic code quality checks, 
+Functional code, but 
+it 
+could be optimized
+Good handling of most data issues,
+ 
+ 
+Good feature set with clear rationale
+, Good quality control measures
+, 
+Clean code with good practices
+Very 
+Good handling of most data issues,  
+Very 
+Good feature set with clear rationale, 
+Very 
+Good quality control measures, Clean code with
+ very 
+ good practices
+Exceptionally Comprehensive handling of all data issues with sophisticated techniques, Exceptionally Creative, relevant features with strong business justification, Exceptional data quality documentation and validation,  Exceptionally Efficient, vectorized operations with error handling
+Scalable Clustering Implementation (30%)
+Algorithm Variety
+, GPU Acceleration
+, Parameter Tuning
+, Scalability
+, Code Quality
+Not clear or Basic algorithm implementations, No GPU usage
+, Unclear or no parameter tuning
+, 
+Code 
+d
+oesn't scale
+, Unreadable code
+Incomplete algorithm implementations, 
+Limited
+, inefficient
+ GPU usage
+, 
+Minimal 
+parameter tuning
+,
+ 
+Code 
+Performance issues with most of the data, 
+Minimal code organization
+Only 1-2 very basic algorithm implementations, Attempted GPU but issues
+, Limited parameter tuning
+, 
+Code 
+Performance issues with full data
+, 
+Poor code organization
+2-3 basic algorithm implementations, Basic GPU usage, Basic parameter testing, Code Works but 
+could be optimized, Functional implementation
+,
+3 algorithms well implemented, Functional GPU implementation, Good parameter 
+exploration, Good performance on full dataset, Good code organization
+3 algorithms very well implemented, Excellent GPU implementation, Very Good parameter 
+exploration, Very Good performance on full dataset, Very Good code organization
+3 algorithms excellently well implemented, Excellent GPU implementation, Excellent 
+parameter exploration, Excellent performance on full dataset, Excellent code organization
+3+ algorithms with advanced implementations, Sophisticated GPU implementation with performan
+ce comparison, Systematic hyperparameter optimization with justification, Handles full dataset efficiently with optimizations, Modular, reusable, well-documented code
+Model Evaluation &amp; Selection (20%)
+Evaluation Metric Diversity
+, 
+Visualization, 
+Stability
+*
+ Analysis
+, 
+Interpretation
+Insufficient 
+Single metric 
+implementation
+, 
+No 
+visualizations, 
+No stability analysis,
+ No meaningful 
+model analysis
+Single metric only
+,
+ Poor 
+quality visualizations, 
+Limited stability analysis
+, Limited model interpretation
+Limited evaluation
+, 
+Pass quality visualizations
+, Pa
+ss
+ level 
+stability analysis
+, Pass 
+model interpretation
+Basic metrics implemented
+, Basic plots included
+, Basic model consistency checks
+, Basic 
+model understanding shown
+, 
+Satisfactory 
+model interpretatio
+n
+Good range of evaluation metrics
+, Good visualizations supporting 
+cluster 
+analysis
+, 
+G
+ood quality stability assessment
+, Good model interpretation results
+Very Good range of evaluation metrics
+, Very Good visualizations supporting 
+cluster 
+analysis
+, Very Good 
+quality stability assessment
+, Very Good model interpretation results
+Excellent
+ range of evaluation metrics
+, Excellent visualizations supporting 
+cluster 
+analysis
+,
+ 
+Excellent stability testing with statistical validation
+, 
+Excellent model
+ interpretation results
+Comprehensive evaluation using 5+ metrics, 
+Exceptional visualizations that clearly show cluster quality
+. 
+Exceptional, 
+Thorough 
+stability 
+testing
+ 
+with statistical validation
+, Deep 
+insights into 
+model performance and limitations
+Visualization &amp; Insight Generation (20%)
+ Tableau dashboard, 
+B
+usiness insights
+, Dashboard design, Storytelling
+N
+o dashboard, 
+Minimal 
+insights
+, Unusable Interface, 
+No coherent narrative 
+connecting analysis to business decisions
+Poor dashboard, 
+No meaningful insights
+, 
+Mini
+mally 
+functio
+nal interface
+, Unusable 
+interface
+Pass
+-level
+,
+ 
+basic visualization
+,
+ Limited insights
+,
+ Pass-level 
+funct
+ional but basic design
+-
+poor design choices, 
+B
+asic explanation of visualizations
+Satisfactory, 
+functional dashboard
+,
+ 
+Satisfactory 
+customer 
+segments identified, 
+Functional but basic design
+, 
+satisfactory
+ 
+explanation 
+of visualizations
+Good dashboard with clear insights
+, Good insights 
+with practical applications, 
+Good 
+dashboard 
+design and usability
+, 
+Clear story with good flow
+Very Good dashboard with clear insights,
+ Very Good insights 
+with practical applications,
+ Very Good dashboard design and usability,
+ Clear story with 
+very 
+good flow
+Excellent
+ly 
+interactive dashboard with 
+majorly 
+advanced 
+features,
+ Excellent
+ly 
+actionable insights with 
+majorly 
+clear business value
+*, 
+Very Good UX, intuitive navigation, professional aesthetics,
+ Majorly compelling narrative connecting analysis to business decisions
+Professional, interactive dashboard with advanced 
+features
+, Exceptional, actionable insights with clear business value
+*
+, Excellent UX, intuitive navigation, professional aesthetics
+, Compelling narrative connecting analysis to business decisions
+Academic Integrity 
+&amp; Documentation (10%)
+Reproducibility, Academic Integrity
+, Report Quality, 
+Presentation
+Not reproducible Project
+, Sever
+e 
+Plagiarism concerns, 
+Poor quality Report, 
+Poor presentation
+Majorly 
+n
+ot reproducible Project,
+ Majorly not made citations
+, high plagiarism concerns, 
+Mostly Poor Report, Fundamental Pitfalls
+, Majorly Poor 
+presentation, Fundamental Pitfalls
+ 
+Pass level instructions on getting the project reproducible
+, Pass-level citations, 
+Basic referencing of resources
+, 
+Basic report, 
+Pass-level 
+presentation
+Satisfactory level instructions
+ on getting the project set up 
+reproducible, 
+satisfactory 
+referencing of resources, 
+Satisfactory level Report, 
+Satisfactory level presentation
+Good documentation, project setup possible,
+ Good citations, some declarations, 
+Good Report structure and content, 
+Good presentation
+ 
+Very Good documentation, project setup 
+in majorly 
+possible, 
+Very 
+Good citations, some declarations, 
+Very 
+Good Report structure and content, 
+Very 
+Good presentation
+Majorly Complete environment, 
+majorly 
+automated setup, version control,
+ 
+Excellent, mostly correct
+ citations,
+ originality statement, Excellent, well-structured, insightful analysis, Majorly Engaging, clear presentation,  excellent delivery
+Complete environment, automated setup, version control
+, Perfect citations, originality statement, 
+Professional, well-structured, insightful analysis, 
+Engaging, clear presentation,  professional delivery
+*Stability: Stability indicated how a machine learning algorithm output is changed with small perturbations to its inputs. A stable learning algorithm is one for which the prediction does not change much when the training data is modified slightly. 
+A learning algorithm is said to be stable if the learned model doesn't change much when the training dataset is modified.
+*
+ Busi
+ness value =
+ 
+Turning Data into Actionable Insight
+: 
+The ultimate value of a Tableau dashboard is that it closes the gap between data and decision-making, enabling a faster, more accurate, and data-driven organizational culture.
